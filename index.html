@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliminazione Account – GeekSpotify | DaniDevSoul</title>
+  <meta name="description" content="Richiedi l'eliminazione del tuo account GeekSpotify sviluppato da DaniDevSoul. Scopri quali dati vengono eliminati, quali conservati e i tempi di evasione." />
+  <meta name="robots" content="index, follow" />
+
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --green:       #1DB954;
+      --green-dark:  #158a3e;
+      --green-light: #d4f5e2;
+      --black:       #0a0a0a;
+      --ink:         #1a1a1a;
+      --muted:       #4a4a4a;
+      --border:      #d8dde6;
+      --surface:     #f7f8fa;
+      --white:       #ffffff;
+      --warn-bg:     #fff8e1;
+      --warn-border: #f9a825;
+      --warn-text:   #6d4c00;
+      --radius:      10px;
+      --shadow:      0 2px 14px rgba(0,0,0,.08);
+      --font-head:   'Georgia', 'Times New Roman', serif;
+      --font-body:   'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute; top: -100px; left: 16px;
+      background: var(--green); color: var(--white);
+      padding: 8px 16px; border-radius: var(--radius);
+      font-weight: 700; text-decoration: none; z-index: 9999;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 0;
+    }
+    .app-icon {
+      width: 48px; height: 48px;
+      background: var(--green);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .app-icon svg { width: 28px; height: 28px; fill: var(--white); }
+    .header-text h1 {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .header-text p {
+      font-size: .82rem;
+      color: #aaa;
+      margin-top: 2px;
+    }
+    .badge {
+      margin-left: auto;
+      background: var(--green);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 36px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      color: var(--black);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title .icon {
+      width: 32px; height: 32px;
+      background: var(--green-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title .icon svg { width: 17px; height: 17px; fill: var(--green-dark); }
+
+    /* ── Intro hero ── */
+    .hero-card {
+      border-left: 4px solid var(--green);
+    }
+    .hero-card p { color: var(--muted); margin-top: 10px; font-size: .97rem; }
+
+    /* ── Steps ── */
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      min-width: 30px; height: 30px;
+      background: var(--green);
+      color: var(--white);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body { flex: 1; }
+    .step-body strong { display: block; margin-bottom: 4px; color: var(--black); }
+    .step-body p, .step-body span { font-size: .93rem; color: var(--muted); }
+
+    /* ── Email box ── */
+    .email-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 10px;
+      font-size: .92rem;
+    }
+    .email-box .field { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .email-box .field:last-child { margin-bottom: 0; }
+    .email-box .label { font-weight: 700; color: var(--black); min-width: 90px; }
+    .email-box .value { color: var(--muted); word-break: break-all; }
+    .email-box a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+    .email-box a:hover { text-decoration: underline; }
+
+    /* ── Data lists ── */
+    .data-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .data-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .93rem;
+      color: var(--muted);
+    }
+    .data-list li::before {
+      content: '';
+      display: block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* ── Retention table ── */
+    .retention-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: .9rem;
+    }
+    .retention-table th {
+      background: var(--green-light);
+      color: var(--green-dark);
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+    .retention-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+    .retention-table tr:last-child td { border-bottom: none; }
+    .retention-table tr:nth-child(even) td { background: var(--surface); }
+
+    /* ── Warning note ── */
+    .warn-note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 18px;
+      margin-top: 20px;
+      font-size: .9rem;
+    }
+    .warn-note strong { display: block; margin-bottom: 4px; }
+
+    /* ── Timing ── */
+    .timing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (max-width: 500px) { .timing-grid { grid-template-columns: 1fr; } }
+    .timing-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .timing-item .big { font-size: 1.6rem; font-weight: 700; color: var(--green-dark); font-family: var(--font-head); }
+    .timing-item .label { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── FAQ ── */
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    details + details { margin-top: 10px; }
+    summary {
+      padding: 16px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--black);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      user-select: none;
+      font-size: .95rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+    details[open] summary::after { content: '−'; }
+    details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq-body {
+      padding: 16px 18px;
+      font-size: .93rem;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #888;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    footer a { color: var(--green); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Update badge ── */
+    .update-line {
+      text-align: right;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: -14px;
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+<!-- ═══ HEADER ═══ -->
+<header role="banner">
+  <div class="header-inner">
+    <div class="app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>GeekSpotify</h1>
+      <p>Sviluppata da <strong style="color:#ccc;">DaniDevSoul</strong></p>
+    </div>
+    <span class="badge">Google Play</span>
+  </div>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main id="main-content">
+
+  <p class="update-line">Ultimo aggiornamento: <time datetime="2025-01-01">1 gennaio 2025</time></p>
+
+  <!-- 1. Introduzione -->
+  <article class="card hero-card" aria-labelledby="intro-title">
+    <h2 class="card-title" id="intro-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      </span>
+      Eliminazione Account – GeekSpotify
+    </h2>
+    <p>
+      Questa pagina descrive come richiedere la <strong>cancellazione definitiva</strong> del tuo account
+      e di tutti i dati associati all'interno dell'applicazione <strong>GeekSpotify</strong>,
+      sviluppata da <strong>DaniDevSoul</strong> e pubblicata su Google Play.<br><br>
+      La tua privacy è importante per noi. Elaboriamo le richieste di eliminazione in conformità
+      al Regolamento Generale sulla Protezione dei Dati (GDPR) e alle politiche di Google Play.
+    </p>
+  </article>
+
+  <!-- 2. Come richiedere l'eliminazione -->
+  <article class="card" aria-labelledby="steps-title">
+    <h2 class="card-title" id="steps-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+      </span>
+      Come richiedere l'eliminazione
+    </h2>
+
+    <ol class="steps" aria-label="Passi per richiedere l'eliminazione">
+      <li class="step">
+        <span class="step-num" aria-label="Passo 1">1</span>
+        <div class="step-body">
+          <strong>Prepara l'email di richiesta</strong>
+          <p>Invia un'email all'indirizzo dedicato con le informazioni richieste.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-label="Passo 2">2</span>
+        <div class="step-body">
+          <strong>Usa l'oggetto corretto</strong>
+          <p>Un oggetto preciso ci aiuta a gestire la tua richiesta più rapidamente.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-label="Passo 3">3</span>
+        <div class="step-body">
+          <strong>Includi i dati identificativi</strong>
+          <p>Necessari per individuare ed eliminare correttamente il tuo account.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-label="Passo 4">4</span>
+        <div class="step-body">
+          <strong>Ricevi conferma</strong>
+          <p>Ti risponderemo entro <strong>5 giorni lavorativi</strong> con la conferma di avvio procedura.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="email-box" role="region" aria-label="Dettagli email di richiesta">
+      <div class="field">
+        <span class="label">A:</span>
+        <span class="value">
+          <a href="mailto:geekspotify.team@gmail.com">geekspotify.team@gmail.com</a>
+        </span>
+      </div>
+      <div class="field">
+        <span class="label">Oggetto:</span>
+        <span class="value">Richiesta eliminazione account - GeekSpotify</span>
+      </div>
+      <div class="field">
+        <span class="label">Nel testo:</span>
+        <span class="value">
+          Includi l'email usata per il login con Spotify e, se disponibile, il tuo ID utente nell'app.
+        </span>
+      </div>
+    </div>
+
+    <div class="warn-note" role="note">
+      <strong>⚠️ Nota importante sulla revoca Spotify</strong>
+      Puoi revocare l'accesso all'app dalla sezione <em>App collegate</em> del tuo account Spotify. 
+      Tuttavia, la sola revoca tramite Spotify <strong>non sostituisce</strong> la richiesta di cancellazione 
+      dei dati memorizzati nel nostro sistema. Per l'eliminazione completa è necessario inviare l'email sopra indicata.
+    </div>
+  </article>
+
+  <!-- 3. Dati eliminati -->
+  <article class="card" aria-labelledby="deleted-title">
+    <h2 class="card-title" id="deleted-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12l1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+      </span>
+      Dati che verranno eliminati
+    </h2>
+    <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px;">
+      A seguito della tua richiesta confermata, provvederemo a eliminare in modo permanente:
+    </p>
+    <ul class="data-list">
+      <li>Token di accesso e token di refresh Spotify associati al tuo account</li>
+      <li>Dati del profilo salvati dall'app (nome visualizzato, immagine, ID Spotify)</li>
+      <li>Preferenze e impostazioni personalizzate salvate nell'applicazione</li>
+      <li>Eventuali cache lato server collegate al tuo identificativo utente</li>
+    </ul>
+  </article>
+
+  <!-- 4. Dati conservati -->
+  <article class="card" aria-labelledby="retained-title">
+    <h2 class="card-title" id="retained-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+      </span>
+      Dati che potremmo conservare temporaneamente
+    </h2>
+    <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px;">
+      In alcuni casi, la legge o la sicurezza del servizio ci obbliga a conservare dati minimi per un periodo limitato:
+    </p>
+
+    <div style="overflow-x:auto;">
+      <table class="retention-table" aria-label="Tabella dati conservati e periodi di conservazione">
+        <thead>
+          <tr>
+            <th scope="col">Tipo di dato</th>
+            <th scope="col">Motivo</th>
+            <th scope="col">Periodo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Log tecnici anonimi / errori di sistema</td>
+            <td>Sicurezza, stabilità del servizio, antifrode</td>
+            <td>30 giorni</td>
+          </tr>
+          <tr>
+            <td>Dati richiesti da obblighi legali</td>
+            <td>Conformità normativa (es. GDPR art. 17 par. 3)</td>
+            <td>Secondo termini di legge</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:.85rem;color:var(--muted);margin-top:14px;">
+      Dopo la scadenza del periodo di conservazione, anche questi dati residui vengono eliminati in modo sicuro e permanente.
+    </p>
+  </article>
+
+  <!-- 5. Tempistica -->
+  <article class="card" aria-labelledby="timing-title">
+    <h2 class="card-title" id="timing-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </span>
+      Tempistica di evasione
+    </h2>
+    <p style="color:var(--muted);font-size:.93rem;margin-bottom:18px;">
+      Una volta ricevuta la tua richiesta via email, rispettiamo le seguenti scadenze:
+    </p>
+    <div class="timing-grid">
+      <div class="timing-item">
+        <div class="big">5 gg</div>
+        <div class="label">Conferma ricezione richiesta (giorni lavorativi)</div>
+      </div>
+      <div class="timing-item">
+        <div class="big">30 gg</div>
+        <div class="label">Completamento eliminazione dati (giorni di calendario)</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6. FAQ -->
+  <article class="card" aria-labelledby="faq-title">
+    <h2 class="card-title" id="faq-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm2.07-7.75l-.9.92C12.45 10.9 12 11.5 12 13h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H9c0-1.66 1.34-3 3-3s3 1.34 3 3c0 .66-.27 1.26-.93 1.75z"/></svg>
+      </span>
+      Domande frequenti
+    </h2>
+
+    <details>
+      <summary>Posso annullare la richiesta dopo averla inviata?</summary>
+      <div class="faq-body">
+        Sì, puoi annullare la tua richiesta inviando una nuova email allo stesso indirizzo
+        (<a href="mailto:geekspotify.team@gmail.com" style="color:var(--green-dark);">geekspotify.team@gmail.com</a>)
+        prima che l'eliminazione sia completata. Una volta avviata la procedura definitiva, il recupero dei dati non sarà più possibile.
+      </div>
+    </details>
+
+    <details>
+      <summary>Cosa succede al mio account Spotify?</summary>
+      <div class="faq-body">
+        L'eliminazione riguarda esclusivamente i dati presenti nei nostri sistemi (GeekSpotify).
+        Il tuo account Spotify principale rimane attivo; revochiamo solo l'accesso e cancelliamo le preferenze salvate in questa app.
+      </div>
+    </details>
+  </article>
+
+  <!-- 7. Contatti privacy -->
+  <article class="card" aria-labelledby="contact-title">
+    <h2 class="card-title" id="contact-title">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </span>
+      Contatti per la Privacy
+    </h2>
+    <p style="color:var(--muted);font-size:.93rem;">
+      Per qualsiasi domanda relativa al trattamento dei tuoi dati personali, puoi contattarci a:<br><br>
+      📧 <a href="mailto:geekspotify.team@gmail.com" style="color:var(--green-dark);font-weight:600;">
+        geekspotify.team@gmail.com
+      </a><br><br>
+      Sviluppatore responsabile: <strong>DaniDevSoul</strong>
+    </p>
+  </article>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <p>
+    <strong style="color:#ddd;">GeekSpotify</strong> · sviluppata da DaniDevSoul<br>
+    Questa pagina è conforme ai requisiti Google Play per le app con login OAuth.<br>
+    Per informazioni sulla privacy: <a href="mailto:geekspotify.team@gmail.com">geekspotify.team@gmail.com</a><br><br>
+    GeekSpotify non è affiliata, sponsorizzata o approvata da Spotify AB.
+  </p>
+</footer>
+
+</body>
+</html>
